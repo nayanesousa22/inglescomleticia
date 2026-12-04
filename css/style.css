@@ -120,7 +120,7 @@ mark.ph {
   background: var(--creme);
 }
 
-/* Bandeiras desfocadas (desfoque gaussiano + degradê suave) nos cantos */
+/* Bandeiras no fundo da dobra 1 (desfoque gaussiano leve + degradê suave no creme da identidade) */
 .hero__flags {
   position: absolute;
   inset: 0;
@@ -129,27 +129,28 @@ mark.ph {
 }
 .hero__flag {
   position: absolute;
-  height: auto;
   mix-blend-mode: multiply;
-  filter: blur(4.2px) saturate(0.92);
+  filter: blur(2.6px) saturate(0.86);
   opacity: 0.78;
   user-select: none;
 }
 .hero__flag--us {
-  top: -38px;
-  left: -58px;
-  width: clamp(300px, 32vw, 465px);
-  transform: rotate(-16deg);
-  -webkit-mask-image: linear-gradient(135deg, #000 18%, rgba(0, 0, 0, .62) 48%, transparent 86%);
-          mask-image: linear-gradient(135deg, #000 18%, rgba(0, 0, 0, .62) 48%, transparent 86%);
+  top: -6px;
+  left: -6px;
+  height: calc(100% + 12px);
+  width: auto;
+  max-width: 58vw;
+  -webkit-mask-image: linear-gradient(135deg, #000 28%, rgba(0, 0, 0, .62) 56%, transparent 88%);
+          mask-image: linear-gradient(135deg, #000 28%, rgba(0, 0, 0, .62) 56%, transparent 88%);
 }
 .hero__flag--uk {
-  bottom: -40px;
-  right: -58px;
-  width: clamp(315px, 34vw, 485px);
-  transform: rotate(-12deg);
-  -webkit-mask-image: linear-gradient(315deg, #000 18%, rgba(0, 0, 0, .62) 48%, transparent 86%);
-          mask-image: linear-gradient(315deg, #000 18%, rgba(0, 0, 0, .62) 48%, transparent 86%);
+  bottom: -6px;
+  right: -6px;
+  height: calc(100% + 12px);
+  width: auto;
+  max-width: 58vw;
+  -webkit-mask-image: linear-gradient(315deg, #000 28%, rgba(0, 0, 0, .62) 56%, transparent 88%);
+          mask-image: linear-gradient(315deg, #000 28%, rgba(0, 0, 0, .62) 56%, transparent 88%);
 }
 
 .brand {
@@ -746,6 +747,14 @@ mark.ph {
   .wrap { width: min(var(--largura), 84%); }
 
   .hero { min-height: 0; padding-top: 26px; }
+  .hero__flag {
+    opacity: 0.68;
+    filter: blur(2.4px) saturate(0.84);
+    height: auto;
+    max-width: none;
+  }
+  .hero__flag--us { width: 66%; top: -6px; left: -6px; }
+  .hero__flag--uk { width: 68%; bottom: -6px; right: -6px; }
   .hero__inner {
     width: 84%;
     flex-direction: column;
@@ -836,9 +845,8 @@ mark.ph {
   .br-desk { display: none; }
   .hero { padding-top: 26px; }
   .brand { letter-spacing: .15em; margin-bottom: 8px; }
-  .hero__flag { opacity: 0.65; filter: blur(3.8px) saturate(0.92); }
-  .hero__flag--us { width: 215px; top: -32px; left: -54px; }
-  .hero__flag--uk { width: 230px; bottom: -28px; right: -46px; }
+  .hero__flag--us { width: 76%; }
+  .hero__flag--uk { width: 78%; }
   .passos {
     grid-template-columns: 1fr;
     max-width: 300px;
