@@ -109,21 +109,21 @@
 
         <div class="dor__grid">
           <article class="dor__card reveal">
-            <span class="dor__ico" aria-hidden="true">
+            <span class="dor__ico ico--chat" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="9.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="15" y1="10" x2="15.01" y2="10"/></svg>
             </span>
             <p class="dor__quote"><em>“Eu entendo, mas <strong>não consigo responder</strong>.”</em></p>
           </article>
 
           <article class="dor__card reveal">
-            <span class="dor__ico" aria-hidden="true">
+            <span class="dor__ico ico--mic-off" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
             </span>
             <p class="dor__quote"><em>“Tenho medo de errar a <strong>pronúncia</strong> e acabo calado.”</em></p>
           </article>
 
           <article class="dor__card reveal">
-            <span class="dor__ico" aria-hidden="true">
+            <span class="dor__ico ico--clock" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </span>
             <p class="dor__quote"><em>“Preciso do inglês para <strong>viajar ou crescer no trabalho</strong>, e não tenho tempo para perder.”</em></p>
@@ -162,7 +162,7 @@
         <div class="steps-nav reveal" role="tablist" aria-label="Etapas de como são as aulas">
           <button class="step-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1" data-step="0" aria-label="Conversa de 10 minutos">
             <span class="step-tab__bar"><span></span></span>
-            <span class="step-tab__label">
+            <span class="step-tab__label ico--cam">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
               <span class="step-tab__txt">Conversa de 10 minutos</span>
             </span>
@@ -170,7 +170,7 @@
 
           <button class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2" data-step="1" aria-label="Conteúdo novo, explicado com clareza">
             <span class="step-tab__bar"><span></span></span>
-            <span class="step-tab__label">
+            <span class="step-tab__label ico--doc">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               <span class="step-tab__txt">Conteúdo novo, explicado com clareza</span>
             </span>
@@ -178,7 +178,7 @@
 
           <button class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3" data-step="2" aria-label="Prática na hora">
             <span class="step-tab__bar"><span></span></span>
-            <span class="step-tab__label">
+            <span class="step-tab__label ico--group">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               <span class="step-tab__txt">Prática na hora</span>
             </span>
@@ -340,28 +340,28 @@
 
         <div class="incluido__row incluido__row--4">
           <article class="inc-card reveal">
-            <span class="inc-card__ico" aria-hidden="true">
+            <span class="inc-card__ico ico--mic" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
             </span>
             <p><strong>Pronúncia</strong>, com atenção ao inglês <em>britânico</em> e ao <em>americano</em></p>
           </article>
 
           <article class="inc-card reveal">
-            <span class="inc-card__ico" aria-hidden="true">
+            <span class="inc-card__ico ico--globe" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             </span>
             <p>Conversa sobre <strong>cultura</strong> e vocabulário de <strong>trabalho</strong></p>
           </article>
 
           <article class="inc-card reveal">
-            <span class="inc-card__ico" aria-hidden="true">
+            <span class="inc-card__ico ico--book" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             </span>
             <p><strong>Material didático</strong> incluso</p>
           </article>
 
           <article class="inc-card reveal">
-            <span class="inc-card__ico" aria-hidden="true">
+            <span class="inc-card__ico ico--cal" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
             </span>
             <p><strong>Cronograma semanal</strong> de atividades, com sugestão personalizada</p>
@@ -370,21 +370,21 @@
 
         <div class="incluido__row incluido__row--3">
           <article class="inc-card reveal">
-            <span class="inc-card__ico" aria-hidden="true">
+            <span class="inc-card__ico ico--folder" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
             </span>
             <p><strong>Portfólio</strong> de atividades extras</p>
           </article>
 
           <article class="inc-card reveal">
-            <span class="inc-card__ico" aria-hidden="true">
+            <span class="inc-card__ico ico--phone" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/><path d="M9 10l2 2 4-4"/></svg>
             </span>
             <p><strong>Aplicativo gratuito</strong> com exercícios</p>
           </article>
 
           <article class="inc-card reveal">
-            <span class="inc-card__ico" aria-hidden="true">
+            <span class="inc-card__ico ico--headset" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
             </span>
             <p><strong>Audiobooks</strong> para treinar escuta e pronúncia</p>
@@ -545,49 +545,45 @@
           </div>
 
           <div class="formatos__right">
-            <a class="fmt-item" href="#caminho" data-pick-tab="anual" data-pick-format="Individual (VIP)">
-              <span class="fmt-item__ico" aria-hidden="true">
+            <div class="fmt-item">
+              <span class="fmt-item__ico ico--user" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               </span>
               <span class="fmt-item__txt">
                 <strong>Individual (VIP)</strong>
                 <span>toda a aula gira em torno do seu objetivo.</span>
               </span>
-              <span class="fmt-item__arrow" aria-hidden="true">↗</span>
-            </a>
+            </div>
 
-            <a class="fmt-item" href="#caminho" data-pick-tab="anual" data-pick-format="Em dupla">
-              <span class="fmt-item__ico" aria-hidden="true">
+            <div class="fmt-item">
+              <span class="fmt-item__ico ico--duo" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </span>
               <span class="fmt-item__txt">
                 <strong>Dupla</strong>
                 <span>vocês dividem o horário e aprendem juntos.</span>
               </span>
-              <span class="fmt-item__arrow" aria-hidden="true">↗</span>
-            </a>
+            </div>
 
-            <a class="fmt-item" href="#caminho" data-pick-tab="anual" data-pick-format="Em trio">
-              <span class="fmt-item__ico" aria-hidden="true">
+            <div class="fmt-item">
+              <span class="fmt-item__ico ico--trio" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.5"/><path d="M6.5 21v-1.5a4.5 4.5 0 0 1 4.5-4.5h2a4.5 4.5 0 0 1 4.5 4.5V21"/><circle cx="4.5" cy="9.5" r="2.5"/><path d="M1 21v-1a3 3 0 0 1 3-3h1"/><circle cx="19.5" cy="9.5" r="2.5"/><path d="M23 21v-1a3 3 0 0 0-3-3h-1"/></svg>
               </span>
               <span class="fmt-item__txt">
                 <strong>Trio</strong>
                 <span>aprendizado em pequenos grupos, com troca de experiências e desenvolvimento conjunto.</span>
               </span>
-              <span class="fmt-item__arrow" aria-hidden="true">↗</span>
-            </a>
+            </div>
 
-            <a class="fmt-item" href="#caminho" data-pick-tab="anual" data-pick-format="Presencial (se houver vaga)">
-              <span class="fmt-item__ico" aria-hidden="true">
+            <div class="fmt-item">
+              <span class="fmt-item__ico ico--pin" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </span>
               <span class="fmt-item__txt">
                 <strong>Presencial</strong>
                 <span>sujeito a vaga.</span>
               </span>
-              <span class="fmt-item__arrow" aria-hidden="true">↗</span>
-            </a>
+            </div>
           </div>
         </div>
       </div>
@@ -715,7 +711,7 @@
         <!-- 3 abinhas lado a lado com bom espaçamento -->
         <div class="form-tabs reveal" role="tablist" aria-label="Escolha qual formulário deseja preencher">
           <button class="form-tab" type="button" role="tab" aria-expanded="false" aria-controls="form-anual" data-form-tab="anual">
-            <span class="form-tab__ico" aria-hidden="true">
+            <span class="form-tab__ico ico--grad" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             </span>
             <span class="form-tab__title">Curso anual | Formação</span>
@@ -723,7 +719,7 @@
           </button>
 
           <button class="form-tab" type="button" role="tab" aria-expanded="false" aria-controls="form-traducao" data-form-tab="traducao">
-            <span class="form-tab__ico" aria-hidden="true">
+            <span class="form-tab__ico ico--translate" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
             </span>
             <span class="form-tab__title">Tradução</span>
@@ -731,7 +727,7 @@
           </button>
 
           <button class="form-tab" type="button" role="tab" aria-expanded="false" aria-controls="form-mentoria" data-form-tab="mentoria">
-            <span class="form-tab__ico" aria-hidden="true">
+            <span class="form-tab__ico ico--compass" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
             </span>
             <span class="form-tab__title">Mentoria</span>

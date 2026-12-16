@@ -223,7 +223,7 @@
     }
   }, 2400);
 
-  /* 5. Dobra 6 · 3 retângulos aparecendo sequencialmente com 2s entre cada */
+  /* 5. Dobra 6 · 3 retângulos aparecendo rapidamente em sequência ao chegar na dobra */
   var pqGrid = document.getElementById("pqGrid");
   var pqCards = pqGrid ? Array.prototype.slice.call(pqGrid.querySelectorAll(".pq-card")) : [];
   if (pqGrid && pqCards.length) {
@@ -234,7 +234,7 @@
       pqCards.forEach(function (card, idx) {
         setTimeout(function () {
           card.classList.add("is-shown");
-        }, idx * 2000);
+        }, idx * 350);
       });
     }
     if ("IntersectionObserver" in window && !reducedMotion) {
@@ -245,7 +245,7 @@
             pqIo.unobserve(e.target);
           }
         });
-      }, { threshold: 0.2 });
+      }, { threshold: 0.08 });
       pqIo.observe(pqGrid);
     } else {
       pqCards.forEach(function (c) { c.classList.add("is-shown"); });
@@ -357,18 +357,6 @@
   formTabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       toggleFormTab(tab.getAttribute("data-form-tab"), false);
-    });
-  });
-
-  document.querySelectorAll("[data-pick-tab]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      var tabKey = link.getAttribute("data-pick-tab");
-      var fmtVal = link.getAttribute("data-pick-format");
-      toggleFormTab(tabKey, true);
-      if (fmtVal) {
-        var radio = document.querySelector('#form-anual input[name="Formato preferido"][value="' + fmtVal + '"]');
-        if (radio) radio.checked = true;
-      }
     });
   });
 
