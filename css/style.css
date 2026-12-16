@@ -1310,38 +1310,57 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
 }
 
 /* =====================================================================
-   DOBRA 9 · DEPOIMENTOS (6 CARDS INTERCALADOS LADO A LADO + FADE IN)
+   DOBRA 9 · DEPOIMENTOS (CARROSSEL LOOPING INFINITO DIREITA → ESQUERDA)
    ===================================================================== */
 .depoimentos {
   background: var(--creme);
   padding: var(--espaco) 0;
   border-top: 1px solid rgba(208, 152, 88, 0.25);
+  overflow: hidden;
 }
-.dep-grid {
-  margin: 34px auto 0;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 11px;
+.dep-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 34px;
+  padding: 10px 0 14px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+.dep-marquee__track {
+  --dep-gap: 22px;
+  display: flex;
   align-items: stretch;
+  gap: var(--dep-gap);
+  width: max-content;
+  animation: depMarqueeLeft 48s linear infinite;
+}
+.dep-marquee:hover .dep-marquee__track,
+.dep-marquee:focus-within .dep-marquee__track {
+  animation-play-state: paused;
+}
+@keyframes depMarqueeLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - var(--dep-gap) / 2)); }
 }
 .dep-card {
+  flex: 0 0 380px;
+  width: 380px;
   margin: 0;
   background: var(--papel);
   border: 1px solid rgba(208, 152, 88, 0.5);
-  border-radius: 15px;
-  padding: 8px;
+  border-radius: 16px;
+  padding: 12px;
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
-  height: 100%;
-  transition-delay: var(--fd, 0s);
 }
 .dep-card__stage {
   flex: 1;
-  min-height: 280px;
+  min-height: 330px;
   border-radius: 10px;
   background: #131c2e;
-  padding: 6px;
+  padding: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1350,32 +1369,32 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
 }
 .dep-card__stage img {
   max-width: 100%;
-  max-height: 100%;
+  max-height: 330px;
   width: auto;
   height: auto;
   object-fit: contain;
   border-radius: 6px;
 }
 
-/* Cards de depoimento escrito (mesma altura exata dos outros) */
+/* Cards de depoimento escrito (largura confortável e mesma altura dos prints) */
 .dep-card--text {
-  padding: 8px;
+  padding: 12px;
 }
 .dep-quote {
-  min-height: 280px;
+  min-height: 330px;
   height: 100%;
   border-radius: 10px;
   background: var(--creme);
   border-left: 3px solid var(--dourado);
-  padding: 11px 11px 10px;
+  padding: 18px 20px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 6px;
+  gap: 10px;
 }
 .dep-quote__mark {
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: 2.3rem;
   line-height: 0.65;
   color: var(--dourado);
   display: block;
@@ -1383,18 +1402,18 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
 }
 .dep-quote__body {
   display: grid;
-  gap: 4px;
+  gap: 7px;
 }
 .dep-quote__body p {
   margin: 0;
-  font-size: 0.675rem;
-  line-height: 1.4;
+  font-size: 0.8rem;
+  line-height: 1.52;
   color: var(--azul);
 }
 .dep-quote__author {
-  padding-top: 7px;
+  padding-top: 9px;
   border-top: 1px solid rgba(208, 152, 88, 0.42);
-  font-size: 0.71rem;
+  font-size: 0.8rem;
   color: var(--azul);
 }
 .dep-quote__author em { color: var(--texto); }
@@ -1915,7 +1934,7 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   html { scroll-behavior: auto; }
   .intro { display: none !important; }
   body.is-intro { overflow: auto; }
-  .marquee__track, .map-route, .meet__rec i, .eq i, .talk-waves line, .sched-ring,
+  .marquee__track, .dep-marquee__track, .map-route, .meet__rec i, .eq i, .talk-waves line, .sched-ring,
   .btn::after, .dor__ico svg, .step-tab__label svg, .inc-card__ico svg,
   .fmt-item__ico svg, .form-tab__ico svg, .notch-btn svg, .drive__title svg { animation: none !important; }
   .pq-card { opacity: 1 !important; transform: none !important; }
@@ -1924,14 +1943,6 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
 /* =====================================================================
    RESPONSIVO
    ===================================================================== */
-@media (max-width: 1180px) {
-  .dep-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .dep-quote__body p { font-size: 0.76rem; line-height: 1.48; }
-}
-
 @media (max-width: 1020px) {
   .topbar__nav {
     display: none;
@@ -1987,7 +1998,6 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   .stage__panel,
   .aulas__notes,
   .galeria__head,
-  .dep-grid,
   .form-tabs,
   .ds-form__row,
   .ds-form__row--3,
@@ -2004,10 +2014,13 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   .step-tab__bar { height: 6px; margin-bottom: 10px; }
   .step-tab__label { justify-content: center; }
   .step-tab__txt { display: none; }
-  .dep-card__stage { height: 280px; }
-  .dep-quote { min-height: 0; padding: 18px 18px 16px; }
-  .dep-quote__body p { font-size: 0.82rem; line-height: 1.56; }
-  .dep-quote__author { font-size: 0.82rem; }
+  .dep-marquee__track { --dep-gap: 14px; animation-duration: 38s; }
+  .dep-card { flex: 0 0 306px; width: 306px; padding: 10px; }
+  .dep-card__stage { min-height: 300px; }
+  .dep-card__stage img { max-height: 300px; }
+  .dep-quote { min-height: 300px; padding: 16px 16px 14px; }
+  .dep-quote__body p { font-size: 0.77rem; line-height: 1.5; }
+  .dep-quote__author { font-size: 0.78rem; }
   .incluido__row--3 { grid-template-columns: 1fr; }
   .moldura, .moldura--final { max-width: 320px; }
   .form-panel.is-open .form-panel__inner { padding: 22px 18px; }
