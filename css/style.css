@@ -7,6 +7,7 @@
 @font-face {
   font-family: "Angie Sans Std";
   src:
+    url("../fonts/Angie_Sans_Std.woff2") format("woff2"),
     url("../fonts/Angie_Sans_Std.otf") format("opentype"),
     local("Angie Sans Std"),
     local("AngieSansStd"),
@@ -40,6 +41,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 section[id] { scroll-margin-top: 86px; }
+.dor, .quem, .aulas, .incluido, .para-quem, .formatos, .galeria, .depoimentos, .caminho, .fechamento {
+  contain: layout style;
+}
 body {
   margin: 0;
   background: var(--papel);
@@ -1752,7 +1756,6 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
 .drive__title svg {
   transform-box: fill-box;
   transform-origin: center;
-  will-change: transform;
 }
 
 /* Dobra 2 · balão de conversa, microfone silenciado, relógio */

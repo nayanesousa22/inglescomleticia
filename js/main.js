@@ -40,6 +40,31 @@
     }
   }
 
+  /* 1b. WPO: pausar vídeo da Dobra 1 quando fora da tela ou em Save-Data / reduced-motion */
+  var heroVideo = document.querySelector(".hero__video");
+  if (heroVideo) {
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (reducedMotion || saveData) {
+      heroVideo.removeAttribute("autoplay");
+      heroVideo.pause();
+    } else if ("IntersectionObserver" in window) {
+      var vidIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !document.hidden) {
+            var pr = heroVideo.play();
+            if (pr && pr.catch) pr.catch(function () {});
+          } else {
+            heroVideo.pause();
+          }
+        });
+      }, { threshold: 0.05 });
+      vidIo.observe(heroVideo);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) heroVideo.pause();
+      });
+    }
+  }
+
   /* 2. Cabeçalho flutuante fixo + scroll-spy determinístico (1 único item ativo sempre) */
   var topbar = document.getElementById("topbar");
   var menuToggle = document.getElementById("menuToggle");
