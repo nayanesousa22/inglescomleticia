@@ -17,6 +17,15 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "PoppinsFallback";
+  src: local("Arial"), local("Segoe UI");
+  size-adjust: 112%;
+  ascent-override: 94%;
+  descent-override: 31%;
+  line-gap-override: 0%;
+}
+
 :root {
   --azul: #002058;
   --azul-escuro: #001742;
@@ -28,8 +37,8 @@
   --texto: #2A3B61;
   --creme-fundo: #EFE3D4;
 
-  --font-display: "Angie Sans Std", "Poppins", Georgia, serif;
-  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Angie Sans Std", "Poppins", "PoppinsFallback", Georgia, serif;
+  --font-sans: "Poppins", "PoppinsFallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   --largura: 1140px;
   --espaco: clamp(58px, 7vw, 94px);

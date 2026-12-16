@@ -9,14 +9,13 @@
     if (window.location.hash) {
       history.replaceState(null, "", window.location.pathname + window.location.search);
     }
-    if (window.scrollY > 0) {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }
-  forceTop();
-  window.addEventListener("load", forceTop);
+  window.addEventListener("load", function () {
+    requestAnimationFrame(forceTop);
+  });
   window.addEventListener("pageshow", function (e) {
-    if (e.persisted) forceTop();
+    if (e.persisted) requestAnimationFrame(forceTop);
   });
 
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
