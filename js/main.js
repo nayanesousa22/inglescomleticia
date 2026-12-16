@@ -9,9 +9,9 @@
     if (window.location.hash) {
       history.replaceState(null, "", window.location.pathname + window.location.search);
     }
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    document.documentElement.scrollTop = 0;
-    if (document.body) document.body.scrollTop = 0;
+    if (window.scrollY > 0) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
   }
   forceTop();
   window.addEventListener("load", forceTop);
@@ -72,6 +72,7 @@
     return { link: a, el: document.querySelector(id), top: 0 };
   }).filter(function (item) { return Boolean(item.el); });
   var maxScrollY = 0;
+  var measured = false;
   var headerRaf = 0;
 
   function measureSections() {
@@ -79,6 +80,7 @@
       navTargets[i].top = navTargets[i].el.offsetTop;
     }
     maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight - 60);
+    measured = true;
   }
 
   function updateHeader() {
@@ -86,6 +88,7 @@
     var y = window.scrollY;
     if (topbar) topbar.classList.toggle("is-scrolled", y > 40);
     if (!navTargets.length) return;
+    if (!measured) measureSections();
 
     var scrollPos = y + 190;
     var activeItem = navTargets[0];
@@ -108,12 +111,9 @@
 
   window.addEventListener("scroll", scheduleHeader, { passive: true });
   window.addEventListener("resize", function () {
-    requestAnimationFrame(function () { measureSections(); updateHeader(); });
+    measured = false;
+    scheduleHeader();
   }, { passive: true });
-  window.addEventListener("load", function () {
-    requestAnimationFrame(function () { measureSections(); updateHeader(); });
-  });
-  requestAnimationFrame(function () { measureSections(); updateHeader(); });
 
   /* Navegação interna suave sem deixar #hash na URL (garante F5 sempre na Dobra 1) */
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
