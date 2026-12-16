@@ -1310,7 +1310,7 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
 }
 
 /* =====================================================================
-   DOBRA 9 · DEPOIMENTOS (5 CARDS LADO A LADO + FADE IN)
+   DOBRA 9 · DEPOIMENTOS (6 CARDS INTERCALADOS LADO A LADO + FADE IN)
    ===================================================================== */
 .depoimentos {
   background: var(--creme);
@@ -1320,16 +1320,16 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
 .dep-grid {
   margin: 34px auto 0;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 11px;
   align-items: stretch;
 }
 .dep-card {
   margin: 0;
   background: var(--papel);
   border: 1px solid rgba(208, 152, 88, 0.5);
-  border-radius: 16px;
-  padding: 9px;
+  border-radius: 15px;
+  padding: 8px;
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
@@ -1341,7 +1341,7 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   min-height: 280px;
   border-radius: 10px;
   background: #131c2e;
-  padding: 8px;
+  padding: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1359,7 +1359,7 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
 
 /* Cards de depoimento escrito (mesma altura exata dos outros) */
 .dep-card--text {
-  padding: 9px;
+  padding: 8px;
 }
 .dep-quote {
   min-height: 280px;
@@ -1367,7 +1367,7 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   border-radius: 10px;
   background: var(--creme);
   border-left: 3px solid var(--dourado);
-  padding: 13px 13px 11px;
+  padding: 11px 11px 10px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1375,7 +1375,7 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
 }
 .dep-quote__mark {
   font-family: var(--font-display);
-  font-size: 1.9rem;
+  font-size: 1.75rem;
   line-height: 0.65;
   color: var(--dourado);
   display: block;
@@ -1383,18 +1383,18 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
 }
 .dep-quote__body {
   display: grid;
-  gap: 5px;
+  gap: 4px;
 }
 .dep-quote__body p {
   margin: 0;
-  font-size: 0.71rem;
-  line-height: 1.43;
+  font-size: 0.675rem;
+  line-height: 1.4;
   color: var(--azul);
 }
 .dep-quote__author {
-  padding-top: 8px;
+  padding-top: 7px;
   border-top: 1px solid rgba(208, 152, 88, 0.42);
-  font-size: 0.74rem;
+  font-size: 0.71rem;
   color: var(--azul);
 }
 .dep-quote__author em { color: var(--texto); }
@@ -1924,10 +1924,12 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
 /* =====================================================================
    RESPONSIVO
    ===================================================================== */
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .dep-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
   }
+  .dep-quote__body p { font-size: 0.76rem; line-height: 1.48; }
 }
 
 @media (max-width: 1020px) {
