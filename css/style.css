@@ -55,6 +55,7 @@ body {
   overflow-x: hidden;
 }
 body.is-intro { overflow: hidden; }
+body.is-intro *, body.is-intro *::before, body.is-intro *::after { transition: none !important; }
 img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3 { font-family: var(--font-display); color: var(--azul); font-weight: 500; margin: 0; }
 p { margin: 0 0 1em; }
