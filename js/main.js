@@ -18,9 +18,6 @@
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) forceTop();
   });
-  window.addEventListener("beforeunload", function () {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  });
 
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -72,22 +69,32 @@
   var navLinks = topbarNav ? Array.prototype.slice.call(topbarNav.querySelectorAll("a[href^='#']")) : [];
   var navTargets = navLinks.map(function (a) {
     var id = a.getAttribute("href");
-    return { link: a, el: document.querySelector(id) };
+    return { link: a, el: document.querySelector(id), top: 0 };
   }).filter(function (item) { return Boolean(item.el); });
+  var maxScrollY = 0;
+  var headerRaf = 0;
+
+  function measureSections() {
+    for (var i = 0; i < navTargets.length; i++) {
+      navTargets[i].top = navTargets[i].el.offsetTop;
+    }
+    maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight - 60);
+  }
 
   function updateHeader() {
-    if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 40);
+    headerRaf = 0;
+    var y = window.scrollY;
+    if (topbar) topbar.classList.toggle("is-scrolled", y > 40);
     if (!navTargets.length) return;
 
-    var scrollPos = window.scrollY + 190;
+    var scrollPos = y + 190;
     var activeItem = navTargets[0];
     for (var i = 0; i < navTargets.length; i++) {
-      if (navTargets[i].el.offsetTop <= scrollPos) {
+      if (navTargets[i].top <= scrollPos) {
         activeItem = navTargets[i];
       }
     }
-    /* Se chegou no final da página, destaca o último item */
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
+    if (maxScrollY > 0 && y >= maxScrollY) {
       activeItem = navTargets[navTargets.length - 1];
     }
     navTargets.forEach(function (item) {
@@ -95,9 +102,18 @@
     });
   }
 
-  window.addEventListener("scroll", updateHeader, { passive: true });
-  window.addEventListener("resize", updateHeader, { passive: true });
-  updateHeader();
+  function scheduleHeader() {
+    if (!headerRaf) headerRaf = requestAnimationFrame(updateHeader);
+  }
+
+  window.addEventListener("scroll", scheduleHeader, { passive: true });
+  window.addEventListener("resize", function () {
+    requestAnimationFrame(function () { measureSections(); updateHeader(); });
+  }, { passive: true });
+  window.addEventListener("load", function () {
+    requestAnimationFrame(function () { measureSections(); updateHeader(); });
+  });
+  requestAnimationFrame(function () { measureSections(); updateHeader(); });
 
   /* Navegação interna suave sem deixar #hash na URL (garante F5 sempre na Dobra 1) */
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
@@ -159,14 +175,14 @@
       tab.classList.remove("is-active", "is-running");
       tab.classList.toggle("is-done", i < currentStep);
       tab.setAttribute("aria-selected", String(active));
-      var fill = tab.querySelector(".step-tab__bar span");
-      if (fill && active) {
-        fill.style.animation = "none";
-        void fill.offsetWidth;
-        fill.style.animation = "";
+      if (active) {
         tab.classList.add("is-active");
         if (autoPlay && !reducedMotion) {
-          tab.classList.add("is-running");
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              if (tab.classList.contains("is-active")) tab.classList.add("is-running");
+            });
+          });
         }
       }
     });
