@@ -104,6 +104,7 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 8px;
   background: var(--dourado);
   color: var(--azul);
@@ -1565,11 +1566,72 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   margin-bottom: 22px;
   border-bottom: 1px solid rgba(208, 152, 88, 0.35);
 }
-.form-panel__head h3 { font-size: 1.5rem; margin-bottom: 6px; }
+.form-panel__head h3 { font-size: 1.55rem; margin-bottom: 6px; }
+.form-panel__sub {
+  margin: 0 0 10px !important;
+  font-size: 0.86rem !important;
+  font-weight: 500;
+  color: var(--dourado-borda);
+}
 .form-panel__head p { margin: 0; font-size: 0.92rem; }
+
+/* Card elegante de status (já enviado, duplicado ou contagem regressiva 3-2-1) */
+.form-status {
+  background: var(--creme);
+  border: 1px solid rgba(208, 152, 88, 0.55);
+  border-left: 3.5px solid var(--dourado);
+  border-radius: 14px;
+  padding: 26px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.form-status[hidden] { display: none; }
+.form-status__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul);
+  background: rgba(208, 152, 88, 0.24);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.form-status__title {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  color: var(--azul);
+  line-height: 1.22;
+  margin: 0;
+}
+.form-status__msg {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--texto);
+  max-width: 68ch;
+}
+.form-status__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--azul);
+  color: var(--dourado);
+  font-weight: 700;
+}
+.form-status .btn { margin-top: 4px; }
 
 /* Campos delicados */
 .ds-form { display: grid; gap: 20px; }
+.ds-form[hidden] { display: none; }
 .ds-form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .ds-form__row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
@@ -1588,17 +1650,21 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   color: var(--azul);
   padding: 0;
 }
+.field .req { color: var(--dourado-borda); }
+.field .opt { font-weight: 400; font-size: 0.8rem; color: rgba(42, 59, 97, 0.72); }
 .field__help {
   font-size: 0.8rem;
   color: rgba(42, 59, 97, 0.78);
   margin-top: -3px;
 }
 .field input[type="text"],
+.field input[type="tel"],
+.field input[type="email"],
 .field textarea {
   width: 100%;
   padding: 11px 14px;
   border: 1px solid rgba(208, 152, 88, 0.58);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--papel);
   color: var(--azul);
   font-family: var(--font-sans);
@@ -1606,6 +1672,8 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 .field input[type="text"]:focus,
+.field input[type="tel"]:focus,
+.field input[type="email"]:focus,
 .field textarea:focus {
   outline: none;
   border-color: var(--azul);
@@ -1679,10 +1747,40 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   box-shadow: 0 0 0 3px rgba(208, 152, 88, 0.45);
 }
 
+.ds-form__error {
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(185, 28, 28, 0.08);
+  border: 1px solid rgba(185, 28, 28, 0.28);
+  color: #991b1b;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.ds-form__error[hidden] { display: none; }
 .ds-form__foot {
   padding-top: 6px;
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.ds-form__foot .btn[disabled] {
+  opacity: 0.72;
+  cursor: wait;
+  transform: none;
+}
+.ds-form__privacy {
+  margin: 0;
+  font-size: 0.76rem;
+  color: rgba(42, 59, 97, 0.74);
+  text-align: right;
+}
+.ds-form__privacy a {
+  color: var(--azul);
+  text-decoration: underline;
+  text-decoration-color: var(--dourado);
+  text-underline-offset: 2px;
 }
 
 /* =====================================================================
@@ -2036,5 +2134,7 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   }
   .incluido__row--4 { grid-template-columns: 1fr; }
   .btn { width: 100%; }
+  .ds-form__foot { align-items: stretch; }
   .ds-form__foot .btn { width: 100%; }
+  .ds-form__privacy { text-align: center; }
 }

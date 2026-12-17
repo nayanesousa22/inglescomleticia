@@ -374,9 +374,117 @@
     if (e.key === "Escape") closeLightbox();
   });
 
-  /* 7. Dobra 10 · Abinhas tipo sanfona + pré-seleção vinda da Dobra 7 */
+  /* 7. Dobra 10 · 3 formulários com trava individual por serviço, Google Planilhas e redirecionamento 3-2-1 para WhatsApp */
+  var SHEETS_URL = "https://script.google.com/macros/s/AKfycbzNfaDr7jk93DpDRba5G_IEqVhHewoF4z09aJaTm2wmBfjIl5fBBD7UgOnJjeQAR69vVQ/exec";
+  var WA_BASE = "https://wa.me/5519995015093";
+
   var formTabs = Array.prototype.slice.call(document.querySelectorAll("[data-form-tab]"));
   var formPanels = Array.prototype.slice.call(document.querySelectorAll("[data-form-panel]"));
+
+  function safeGetStorage(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSetStorage(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (e) {}
+  }
+
+  function maskBRPhone(value) {
+    var d = String(value || "").replace(/\D/g, "").slice(0, 11);
+    if (!d.length) return "";
+    if (d.length <= 2) return "(" + d;
+    if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+    return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+  }
+
+  document.querySelectorAll("[data-phone-mask]").forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      inp.value = maskBRPhone(inp.value);
+      inp.setCustomValidity("");
+    });
+  });
+
+  function renderAlreadySentCard(panel, serviceName, isDuplicate) {
+    var form = panel.querySelector(".ds-form");
+    var statusBox = panel.querySelector(".form-status");
+    if (!statusBox) return;
+    if (form) form.hidden = true;
+    statusBox.hidden = false;
+
+    var msg = isDuplicate
+      ? "Já existe uma solicitação registrada para este WhatsApp em " + serviceName + ". Caso queira complementar alguma informação, clique abaixo para falar direto com a Letícia no WhatsApp."
+      : "Você já enviou sua solicitação para " + serviceName + ". Caso queira complementar alguma informação, clique abaixo para falar direto com a Letícia no WhatsApp.";
+
+    statusBox.innerHTML =
+      '<span class="form-status__badge">✓ Solicitação registrada</span>' +
+      '<h4 class="form-status__title">' + (isDuplicate ? "Solicitação já registrada" : "Solicitação já enviada") + "</h4>" +
+      '<p class="form-status__msg"></p>' +
+      '<a class="btn" href="' + WA_BASE + '" target="_blank" rel="noopener noreferrer">Falar com a Letícia no WhatsApp</a>';
+    statusBox.querySelector(".form-status__msg").textContent = msg;
+  }
+
+  function renderSuccessCountdown(panel, waUrl) {
+    var form = panel.querySelector(".ds-form");
+    var statusBox = panel.querySelector(".form-status");
+    if (!statusBox) return;
+    if (form) form.hidden = true;
+    statusBox.hidden = false;
+
+    statusBox.innerHTML =
+      '<span class="form-status__badge">✓ Solicitação registrada</span>' +
+      '<h4 class="form-status__title">Tudo certo! Recebemos seus dados.</h4>' +
+      '<p class="form-status__msg">Solicitação registrada! Direcionando você para o WhatsApp da Letícia <span class="no-orphan">em <span class="form-status__count" data-countdown>3</span> <span data-countdown-unit>segundos</span>...</span></p>' +
+      '<a class="btn" data-wa-now>Abrir WhatsApp agora</a>';
+
+    var countEl = statusBox.querySelector("[data-countdown]");
+    var unitEl = statusBox.querySelector("[data-countdown-unit]");
+    var nowBtn = statusBox.querySelector("[data-wa-now]");
+    if (nowBtn) nowBtn.href = waUrl;
+    var remaining = 3;
+    var redirected = false;
+
+    var tick = setInterval(function () {
+      remaining -= 1;
+      if (remaining > 0 && countEl) {
+        countEl.textContent = String(remaining);
+        if (unitEl) unitEl.textContent = remaining === 1 ? "segundo" : "segundos";
+      }
+      if (remaining <= 0) {
+        clearInterval(tick);
+      }
+    }, 1000);
+
+    var redirectTimer = setTimeout(function () {
+      if (redirected) return;
+      redirected = true;
+      clearInterval(tick);
+      window.location.href = waUrl;
+    }, 3000);
+
+    if (nowBtn) {
+      nowBtn.addEventListener("click", function () {
+        redirected = true;
+        clearInterval(tick);
+        clearTimeout(redirectTimer);
+      });
+    }
+  }
+
+  function syncLockedPanel(panel) {
+    if (!panel) return;
+    var form = panel.querySelector(".ds-form");
+    if (!form) return;
+    var storageKey = form.getAttribute("data-storage-key");
+    var serviceName = form.getAttribute("data-form-name") || "";
+    var statusBox = panel.querySelector(".form-status");
+    if (storageKey && safeGetStorage(storageKey)) {
+      if (statusBox && !statusBox.querySelector("[data-countdown]")) {
+        renderAlreadySentCard(panel, serviceName, false);
+      }
+    }
+  }
+
+  formPanels.forEach(syncLockedPanel);
 
   function toggleFormTab(key, forceOpen) {
     formTabs.forEach(function (tab) {
@@ -391,6 +499,7 @@
       var tab = document.querySelector('[data-form-tab="' + key + '"]');
       var shouldOpen = match && tab && tab.classList.contains("is-open");
       panel.classList.toggle("is-open", Boolean(shouldOpen));
+      if (shouldOpen) syncLockedPanel(panel);
     });
   }
 
@@ -400,7 +509,7 @@
     });
   });
 
-  /* Campos condicionais "Outro (qual?)" e "Outra data" */
+  /* Campos condicionais "Outro — qual?" e "Outra data" */
   document.querySelectorAll(".ds-form fieldset").forEach(function (fs) {
     var radios = fs.querySelectorAll('input[type="radio"]');
     var trigger = fs.querySelector("[data-other-trigger]");
@@ -412,24 +521,205 @@
         var show = trigger.checked;
         extraBox.hidden = !show;
         var inp = extraBox.querySelector("input");
-        if (inp) inp.required = show;
+        if (inp) {
+          inp.required = show;
+          if (!show) {
+            inp.value = "";
+            inp.setCustomValidity("");
+          }
+        }
       });
     });
   });
 
-  /* Envio dos formulários formatado para o WhatsApp da Letícia */
+  function getRadioWithOther(form, radioName) {
+    var checked = form.querySelector('input[type="radio"][name="' + radioName + '"]:checked');
+    if (!checked) return "";
+    var extraId = checked.getAttribute("data-other-trigger");
+    if (extraId) {
+      var prefix = checked.getAttribute("data-other-prefix") || "Outro: ";
+      var extraInp = document.querySelector("#" + extraId + " input");
+      var txt = extraInp ? extraInp.value.trim() : "";
+      return prefix + txt;
+    }
+    return checked.value.trim();
+  }
+
+  function buildPayload(form) {
+    var key = form.getAttribute("data-form-key");
+    var val = function (name) {
+      var el = form.querySelector('[name="' + name + '"]');
+      return el ? String(el.value || "").trim() : "";
+    };
+
+    if (key === "anual") {
+      return {
+        formulario: "Curso Anual",
+        nome: val("nome"),
+        whatsapp: val("whatsapp"),
+        email: val("email"),
+        nivel: getRadioWithOther(form, "nivel"),
+        objetivo: getRadioWithOther(form, "objetivo"),
+        formato: getRadioWithOther(form, "formato"),
+        disponibilidade: val("disponibilidade")
+      };
+    }
+    if (key === "traducao") {
+      return {
+        formulario: "Tradução",
+        nome: val("nome"),
+        whatsapp: val("whatsapp"),
+        email: val("email"),
+        paginas: val("paginas"),
+        caracteres: val("caracteres"),
+        prazo: val("prazo")
+      };
+    }
+    return {
+      formulario: "Mentoria",
+      nome: val("nome"),
+      whatsapp: val("whatsapp"),
+      email: val("email"),
+      objetivo: getRadioWithOther(form, "objetivo"),
+      contexto: val("contexto"),
+      prazo: getRadioWithOther(form, "prazo"),
+      nivel: getRadioWithOther(form, "nivel"),
+      disponibilidade: val("disponibilidade"),
+      jaAluno: getRadioWithOther(form, "jaAluno"),
+      resultado: val("resultado")
+    };
+  }
+
+  function buildWhatsAppMessage(key, p) {
+    if (key === "anual") {
+      return [
+        "Olá, Letícia! Acabei de preencher o formulário no site e gostaria de receber minha proposta personalizada para o *Curso Anual*.",
+        "",
+        "*Resumo da solicitação:*",
+        "• *Nome:* " + p.nome,
+        "• *WhatsApp:* " + p.whatsapp,
+        "• *E-mail:* " + (p.email || "Não informado"),
+        "• *Nível atual:* " + p.nivel,
+        "• *Objetivo principal:* " + p.objetivo,
+        "• *Formato preferido:* " + p.formato,
+        "• *Disponibilidade:* " + p.disponibilidade
+      ].join("\n");
+    }
+    if (key === "traducao") {
+      return [
+        "Olá, Letícia! Acabei de preencher o formulário no site e gostaria de solicitar um orçamento de *Tradução*.",
+        "",
+        "*Resumo da solicitação:*",
+        "• *Nome:* " + p.nome,
+        "• *WhatsApp:* " + p.whatsapp,
+        "• *E-mail:* " + (p.email || "Não informado"),
+        "• *Páginas aproximadas:* " + p.paginas,
+        "• *Caracteres aproximados:* " + (p.caracteres || "Não informado"),
+        "• *Prazo desejado:* " + p.prazo
+      ].join("\n");
+    }
+    var lines = [
+      "Olá, Letícia! Acabei de preencher o formulário no site e gostaria de receber minha proposta personalizada de *Mentoria*.",
+      "",
+      "*Resumo da solicitação:*",
+      "• *Nome:* " + p.nome,
+      "• *WhatsApp:* " + p.whatsapp,
+      "• *E-mail:* " + (p.email || "Não informado"),
+      "• *Objetivo:* " + p.objetivo
+    ];
+    if (p.contexto) {
+      lines.push("• *Contexto profissional:* " + p.contexto);
+    }
+    lines.push(
+      "• *Prazo:* " + p.prazo,
+      "• *Nível atual:* " + p.nivel,
+      "• *Disponibilidade:* " + p.disponibilidade,
+      "• *Já é aluno(a) do curso anual:* " + p.jaAluno,
+      "• *O que deseja alcançar:* " + p.resultado
+    );
+    return lines.join("\n");
+  }
+
+  /* Envio: valida -> salva no Google Planilhas (text/plain) -> trava aba -> 3-2-1 WhatsApp */
   document.querySelectorAll(".ds-form").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var title = form.getAttribute("data-form-name") || "Contato";
-      var data = new FormData(form);
-      var lines = ["Olá, Letícia! Preenchi o formulário *" + title + "* pelo site:"];
-      data.forEach(function (val, key) {
-        var clean = String(val || "").trim();
-        if (clean) lines.push("• " + key + ": " + clean);
-      });
-      var url = "https://wa.me/5519995015093?text=" + encodeURIComponent(lines.join("\n"));
-      window.open(url, "_blank", "noopener,noreferrer");
+      var errorEl = form.querySelector(".ds-form__error");
+      if (errorEl) { errorEl.hidden = true; errorEl.textContent = ""; }
+
+      /* Validar WhatsApp com DDD (mínimo 10 dígitos) */
+      var phoneInp = form.querySelector('input[name="whatsapp"]');
+      if (phoneInp) {
+        var digits = phoneInp.value.replace(/\D/g, "");
+        if (digits.length < 10) {
+          phoneInp.setCustomValidity("Informe um número de WhatsApp válido com DDD.");
+        } else {
+          phoneInp.setCustomValidity("");
+        }
+      }
+
+      if (!form.reportValidity()) return;
+
+      var panel = form.closest(".form-panel");
+      var key = form.getAttribute("data-form-key");
+      var serviceName = form.getAttribute("data-form-name") || "";
+      var storageKey = form.getAttribute("data-storage-key");
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var originalBtnText = submitBtn ? submitBtn.textContent : "";
+
+      if (storageKey && safeGetStorage(storageKey)) {
+        renderAlreadySentCard(panel, serviceName, false);
+        return;
+      }
+
+      var payload = buildPayload(form);
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Registrando solicitação...";
+      }
+
+      fetch(SHEETS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          return res.text().then(function (txt) {
+            var data = {};
+            try { data = JSON.parse(txt); } catch (err) {}
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          var status = result.data && result.data.status;
+
+          if (status === "duplicado") {
+            if (storageKey) safeSetStorage(storageKey, "1");
+            renderAlreadySentCard(panel, serviceName, true);
+            return;
+          }
+
+          if (status === "ok") {
+            if (storageKey) safeSetStorage(storageKey, "1");
+            var msg = buildWhatsAppMessage(key, payload);
+            var waUrl = WA_BASE + "?text=" + encodeURIComponent(msg);
+            renderSuccessCountdown(panel, waUrl);
+            return;
+          }
+
+          throw new Error("Resposta inesperada do servidor");
+        })
+        .catch(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
+          if (errorEl) {
+            errorEl.textContent = "Não foi possível registrar sua solicitação no momento. Verifique sua conexão e tente novamente em instantes.";
+            errorEl.hidden = false;
+          }
+        });
     });
   });
 })();
