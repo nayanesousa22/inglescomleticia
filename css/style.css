@@ -1333,7 +1333,7 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   align-items: stretch;
   gap: var(--dep-gap);
   width: max-content;
-  animation: depMarqueeLeft 48s linear infinite;
+  animation: depMarqueeLeft 56s linear infinite;
 }
 .dep-marquee:hover .dep-marquee__track,
 .dep-marquee:focus-within .dep-marquee__track {
@@ -2014,7 +2014,7 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   .step-tab__bar { height: 6px; margin-bottom: 10px; }
   .step-tab__label { justify-content: center; }
   .step-tab__txt { display: none; }
-  .dep-marquee__track { --dep-gap: 14px; animation-duration: 38s; }
+  .dep-marquee__track { --dep-gap: 14px; animation-duration: 44s; }
   .dep-card { flex: 0 0 306px; width: 306px; padding: 10px; }
   .dep-card__stage { min-height: 300px; }
   .dep-card__stage img { max-height: 300px; }
