@@ -1334,7 +1334,7 @@ mark.ph { background: linear-gradient(transparent 65%, rgba(208, 152, 88, .36) 6
   align-items: stretch;
   gap: var(--dep-gap);
   width: max-content;
-  animation: depMarqueeLeft 56s linear infinite;
+  animation: depMarqueeLeft 64s linear infinite;
 }
 .dep-marquee:hover .dep-marquee__track,
 .dep-marquee:focus-within .dep-marquee__track {
