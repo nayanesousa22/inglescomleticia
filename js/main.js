@@ -433,14 +433,14 @@
     statusBox.innerHTML =
       '<span class="form-status__badge">✓ Solicitação registrada</span>' +
       '<h4 class="form-status__title">Tudo certo! Recebemos seus dados.</h4>' +
-      '<p class="form-status__msg">Solicitação registrada! Direcionando você para o WhatsApp da Letícia <span class="no-orphan">em <span class="form-status__count" data-countdown>3</span> <span data-countdown-unit>segundos</span>...</span></p>' +
+      '<p class="form-status__msg">Solicitação registrada! Direcionando você para o WhatsApp da Letícia <span class="no-orphan">em <span class="form-status__count" data-countdown>2</span> <span data-countdown-unit>segundos</span>...</span></p>' +
       '<a class="btn" data-wa-now>Abrir WhatsApp agora</a>';
 
     var countEl = statusBox.querySelector("[data-countdown]");
     var unitEl = statusBox.querySelector("[data-countdown-unit]");
     var nowBtn = statusBox.querySelector("[data-wa-now]");
     if (nowBtn) nowBtn.href = waUrl;
-    var remaining = 3;
+    var remaining = 2;
     var redirected = false;
 
     var tick = setInterval(function () {
@@ -459,7 +459,7 @@
       redirected = true;
       clearInterval(tick);
       window.location.href = waUrl;
-    }, 3000);
+    }, 2000);
 
     if (nowBtn) {
       nowBtn.addEventListener("click", function () {
